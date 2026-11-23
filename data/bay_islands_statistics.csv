@@ -1,0 +1,18 @@
+class_type,class_name,cover_fraction,cover_sqkm
+benthic,Rock,0.0915,13.6108
+benthic,Rubble,0.0138,2.0545
+benthic,Sand,0.0268,3.9788
+benthic,Microalgal Mats,0.0011,0.1666
+benthic,Coral/Algae,0.5451,81.0523
+benthic,Seagrass,0.3216,47.8256
+geomorphic,Reef Slope,0.1404,24.0720
+geomorphic,Sheltered Reef Slope,0.0910,15.6074
+geomorphic,Reef Crest,0.0025,0.4340
+geomorphic,Outer Reef Flat,0.2800,48.0174
+geomorphic,Terrestrial Reef Flat,0.0278,4.7621
+geomorphic,Plateau,0.0831,14.2565
+geomorphic,Back Reef Slope,0.2514,43.1166
+geomorphic,Shallow Lagoon,0.0257,4.4078
+geomorphic,Deep Lagoon,0.0780,13.3729
+geomorphic,Inner Reef Flat,0.0200,3.4340
+reefextent,Reef,1.0000,266.8231

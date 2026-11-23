@@ -1,0 +1,83 @@
+project: SDG14-HND-REEF-HEAT
+version: "1.2.0"
+
+station:
+  id: honduras
+  name: Honduras
+  file: data/honduras.txt
+  source_url: https://coralreefwatch.noaa.gov/product/vs/data/honduras.txt
+  station_page: https://coralreefwatch.noaa.gov/product/vs/gauges/honduras.php
+  product: NOAA Coral Reef Watch daily 5 km Regional Virtual Station, v3.1
+  downloaded: "2026-11-23"
+
+page:
+  title: "The Reef Remembers Its Colour"
+  subtitle: "Heat stress over the Caribbean reefs of Honduras, day by day"
+  place_note: "Roatán, Utila, Guanaja and the Cayos Cochinos sit inside this station"
+  highlight_years: [1998, 2023, 2024, 2025]
+  hope_note: >-
+    Heat stress is a risk, not a count of bleached corals. After the record 2023
+    season, each year's peak has been lower (2023: 20.4, 2024: 19.4, 2025: 16.9,
+    2026 so far: 10.3 °C-weeks), and the
+    2024 Mesoamerican Reef report card found herbivorous fish such as parrotfish
+    recovering in the Bay Islands' protected areas (except Guanaja).
+
+# NOAA CRW Bleaching Alert Area levels (BAA_7day_max codes 0-7)
+alert_levels:
+  - {code: 0, name: "No stress", risk: ""}
+  - {code: 1, name: "Bleaching watch", risk: ""}
+  - {code: 2, name: "Bleaching warning", risk: "Risk of possible bleaching"}
+  - {code: 3, name: "Alert level 1", risk: "Risk of reef-wide bleaching"}
+  - {code: 4, name: "Alert level 2", risk: "Risk of reef-wide bleaching with mortality of heat-sensitive corals"}
+  - {code: 5, name: "Alert level 3", risk: "Risk of multi-species mortality"}
+  - {code: 6, name: "Alert level 4", risk: "Risk of severe, multi-species mortality (> 50% of corals)"}
+  - {code: 7, name: "Alert level 5", risk: "Risk of near complete mortality (> 80% of corals)"}
+
+reef_map:
+  benthic: data/bay_islands_benthic.geojson
+  statistics: data/bay_islands_statistics.csv
+  simplify_m: 40        # Douglas-Peucker tolerance after dissolving by class
+  min_area_m2: 5000     # drop patches smaller than this
+  min_hole_m2: 10000    # fill holes smaller than this
+  unit_m: 25            # metres per SVG unit
+  pad_m: 1500
+  scalebar_km: 10
+  bathymetry:
+    raster: data/roatan_reef_bath.tiff   # depth in cm, 0 = no data (land or outside survey)
+    decimate: 2          # read every 2nd pixel (~20 m) before regridding
+    grid_m: 50           # output grid for shading and island outlines
+    shallow_max_m: 10    # deeper satellite depths are not reliable, so not drawn
+    min_island_m2: 20000
+    simplify_m: 30
+    colour_shallow: [214, 245, 238]
+    colour_deep: [80, 170, 200]
+  title: "The reefs that feel this heat"
+  note: "Bottom types and depth mapped by the Allen Coral Atlas from satellite imagery. Lighter water is shallow (0 to 10 m); deeper water is not shaded because satellites cannot see that far down. Only coral/algae changes colour with the heat."
+  # zoom views: data bounds inside each lon/lat box, expanded to the map's aspect;
+  # label: true puts the name at the centre of that island's reef ring
+  views:
+    - {name: "All islands", bbox: [-87.10, 16.00, -85.75, 16.60]}
+    - {name: "Utila", bbox: [-87.10, 16.00, -86.75, 16.25], label: true}
+    - {name: "Roatán", bbox: [-86.70, 16.20, -86.08, 16.50], label: true}
+    - {name: "Guanaja", bbox: [-86.05, 16.35, -85.75, 16.60], label: true}
+
+dhw_thresholds: [4, 8, 12, 16, 20]
+
+sources:
+  - text: "NOAA Coral Reef Watch. Daily 5km Regional Virtual Station time series: Honduras (v3.1)."
+    url: https://coralreefwatch.noaa.gov/product/vs/data.php
+  - text: "NOAA Coral Reef Watch. 5km product methodology (DHW, Bleaching Alert Area levels)."
+    url: https://coralreefwatch.noaa.gov/product/5km/methodology.php
+  - text: "Allen Coral Atlas (2022). Imagery, maps and monitoring of the world's tropical coral reefs. Benthic map, satellite-derived bathymetry and statistics for the Bay Islands, CC BY 4.0."
+    url: https://doi.org/10.5281/zenodo.3833242
+  - text: "NOAA Coral Reef Watch. Regional Virtual Station description (90th percentile HotSpot, 5 km reef mask)."
+    url: https://coralreefwatch.noaa.gov/product/vs/description.php
+  - text: "Healthy Reefs for Healthy People. 2024 Mesoamerican Reef Report Card (McField et al., 2024)."
+    url: https://gcrmn.net/2024/11/08/mesoamerican-report-card-2024/
+  - text: "CORAL. Reef health showing slight increase in Mesoamerican Reef region (Bay Islands fish note)."
+    url: https://coral.org/blog/reef-health-showing-slight-increase-in-mesoamerican-reef-region/
+
+outputs:
+  dir: out
+  pages_copy: docs/index.html   # GitHub Pages serves /docs
+  encoding: utf-8-sig

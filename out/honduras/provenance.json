@@ -1,0 +1,81 @@
+{
+  "project": "SDG14-HND-REEF-HEAT",
+  "script_version": "1.2.0",
+  "station": "honduras",
+  "source_url": "https://coralreefwatch.noaa.gov/product/vs/data/honduras.txt",
+  "downloaded": "2026-11-23",
+  "run_utc": "2026-11-23T21:38:25+00:00",
+  "python": "3.13.18",
+  "inputs": {
+    "config": {
+      "path": "config/config.yaml",
+      "sha256": "5424cc466594ebd0b9e14b3611bf40c8dc4860c5a23cc72a5a5db206e0ba8e61"
+    },
+    "station_file": {
+      "path": "data/honduras.txt",
+      "sha256": "a9c1fe0a201f46914aaaeb8ba63f2134f801dfc2ce1ed4b3a99bbb5a16c163cf"
+    },
+    "benthic": {
+      "path": "data/bay_islands_benthic.geojson",
+      "sha256": "b2f8d256ad5e1a23123dd9b1d012849c9a53fee7a2cc25f80360b2b34ac308b9"
+    },
+    "benthic_statistics": {
+      "path": "data/bay_islands_statistics.csv",
+      "sha256": "a8c6680f21c7b672c5d0620105fd29689b685b6c083fcb4ef3ec7a19af83be89"
+    }
+  },
+  "outputs": {
+    "daily": {
+      "path": "out/honduras/daily_heat.csv",
+      "sha256": "62bdd14e5e02d2206aba964c984ead2ac6cb9e57436f09d8b62f7cc3bb7294bc"
+    },
+    "yearly": {
+      "path": "out/honduras/yearly_peaks.csv",
+      "sha256": "066934d17ce1ebf1e52ef8775aac4f56c32cd68c261b2be41c559448a0cfe293"
+    },
+    "page": {
+      "path": "out/honduras/index.html",
+      "sha256": "2ed5f5fb0272e990353863ac94b45e10f4aabd11146a028449e1090c6c3bfbda"
+    }
+  },
+  "notes": {
+    "station_name": "Honduras",
+    "centre_lat_lon": [
+      16.7,
+      -85.85
+    ],
+    "max_monthly_mean_c": 28.87,
+    "first_valid_dhw_date_raw": "1985 25 03",
+    "period": [
+      "1985-01-01",
+      "2026-11-21"
+    ],
+    "rows": 15300,
+    "gaps": 0,
+    "record_peak": {
+      "year": 2023,
+      "dhw": 20.36,
+      "date": "2023-11-01"
+    },
+    "reef_map_qc": {
+      "utm": "EPSG:32616",
+      "area_kept_pct": {
+        "Coral/Algae": 99.7,
+        "Microalgal Mats": 80.9,
+        "Rock": 94.1,
+        "Rubble": 58.8,
+        "Sand": 69.7,
+        "Seagrass": 96.3
+      },
+      "path_chars": 126148,
+      "bathymetry": {
+        "pixel_m": 50.0,
+        "islands": 25,
+        "png_kb": 178.5,
+        "land_chars": 15090,
+        "shallow_pct_of_data": 5.4
+      }
+    },
+    "caveat": "Regional satellite heat stress (90th percentile HotSpot); not observed bleaching."
+  }
+}

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src '__SCRIPT_HASH__'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>__TITLE__</title>
+<style>
+:root{--ink:#16324a;--muted:#55697a;--line:#d5dee5;--bg:#f6f9fb;--card:#fff;--accent:#d8613c;
+--a0:#e9f3f7;--a2:#fbe9a6;--a3:#f6c25a;--a4:#ec8a3c;--a5:#d4513a;--a6:#9e2a3a;--a7:#5c2350}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:880px;margin:0 auto;padding:18px 14px 40px}
+h1{font-size:clamp(1.5rem,5vw,2.1rem);line-height:1.15;margin:.2em 0 .15em;font-weight:650}
+.sub{color:var(--muted);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 14px}
+.scene{position:relative;border-radius:10px;overflow:hidden}
+.scene svg{display:block;width:100%;height:auto}
+.read{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin:12px 0 4px}
+.date{font-size:1.25rem;font-weight:650}
+.dhw{font-size:1.25rem}
+.dhw b{font-size:1.6rem}
+.level{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:600;font-size:.95rem}
+.risk{color:var(--muted);min-height:1.55em;margin:0}
+.gauge{position:relative;height:12px;border-radius:6px;margin:10px 0 2px;
+background:linear-gradient(90deg,var(--a2) 0 20%,var(--a3) 20% 40%,var(--a4) 40% 60%,var(--a5) 60% 80%,var(--a6) 80% 98%,var(--a7) 98%)}
+.gauge i{position:absolute;top:-4px;width:4px;height:20px;background:var(--ink);border-radius:2px;transform:translateX(-2px)}
+.gl{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted)}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 0}
+button{font:inherit;font-size:.95rem;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
+button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #2b7bb9;outline-offset:2px}
+button.play{background:var(--ink);color:#fff;border-color:var(--ink);min-width:96px}
+input[type=range]{width:100%;margin:12px 0 0;height:44px;accent-color:var(--accent)}
+h2{font-size:1.1rem;margin:0 0 4px}
+.hint{color:var(--muted);font-size:.88rem;margin:0 0 8px}
+canvas{display:block;width:100%;touch-action:none;cursor:crosshair}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;margin-top:8px;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:18px;height:3px;border-radius:2px;background:var(--c);vertical-align:middle;margin-right:6px}
+.hope{border-left:5px solid #2f9e7a}
+.note{font-size:.92rem;color:var(--muted)}
+details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+ol{padding-left:1.2em}
+li{margin:.3em 0;overflow-wrap:anywhere}
+a{color:#1f6aa5}
+footer{font-size:.8rem;color:var(--muted);text-align:center}
+.map{position:relative;border-radius:10px;overflow:hidden;background:#bcdcea}
+.map svg{display:block;width:100%;height:auto}
+.lbl{position:absolute;transform:translate(-50%,-50%);font-size:13px;font-weight:600;color:#16324a;background:rgba(255,255,255,.75);padding:1px 6px;border-radius:6px;white-space:nowrap;pointer-events:none}
+.lbl[hidden]{display:none}
+.sb{position:absolute;right:10px;bottom:8px;left:50%;text-align:right;font-size:12px;color:#16324a}
+.sb i{display:block;margin-left:auto;height:4px;background:#16324a;border-radius:2px;margin-bottom:2px}
+.views{margin:0 0 10px}
+.views button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.bars{margin:12px 0 4px}
+.brow{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 5.2em;gap:8px;align-items:center;font-size:.9rem;margin:4px 0}
+.bname{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;flex:none}
+.bbar{height:10px;background:#eef3f6;border-radius:5px;overflow:hidden}
+.bbar i{display:block;height:100%}
+.bval{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<main>
+<h1>__TITLE__</h1>
+<p class="sub">__SUBTITLE__</p>
+
+<section class="card" aria-label="Reef heat today">
+  <div class="scene">
+    <svg viewBox="0 0 640 260" role="img" aria-labelledby="sceneT">
+      <title id="sceneT">Illustrated reef that pales toward white as heat stress grows</title>
+      <rect id="water" width="640" height="260" fill="#2a7fa8"/>
+      <rect y="0" width="640" height="70" fill="#ffffff" opacity=".08"/>
+      <g id="rays" opacity=".18" fill="#fff"><path d="M90 0h30L60 260H40zM300 0h24L270 260h-20zM500 0h30L470 260h-24z"/></g>
+      <path d="M0 214 Q80 196 160 210 T320 206 T480 212 T640 204 V260 H0Z" fill="#e8dcc0"/>
+      <g id="corals" stroke-linecap="round" stroke-linejoin="round">
+        <g data-c="0"><path d="M70 214 V170 M70 186 L48 160 M70 178 L92 148 M92 148 L98 128 M92 160 L114 140 M48 160 L40 138 M48 160 L30 150" fill="none" stroke-width="11"/></g>
+        <g data-c="1"><ellipse cx="190" cy="200" rx="46" ry="30"/><path d="M152 198 q12-14 24 0 t24 0 t24 0 M160 186 q10-10 20 0 t20 0 t20 0" fill="none" stroke-width="3" opacity=".35" stroke="#000" data-keep=""/></g>
+        <g data-c="2"><path d="M300 214 C296 170 270 150 280 112 C292 130 306 132 312 110 C322 130 340 128 348 112 C356 150 330 170 326 214Z"/></g>
+        <g data-c="3"><path d="M420 214 V188 M420 196 L404 176 M420 192 L436 170 M404 176 L398 158 M436 170 L446 154 M436 180 L452 168" fill="none" stroke-width="8"/><circle cx="398" cy="156" r="6"/><circle cx="446" cy="152" r="6"/><circle cx="452" cy="166" r="5"/></g>
+        <g data-c="4"><ellipse cx="530" cy="206" rx="34" ry="16"/><ellipse cx="560" cy="196" rx="24" ry="14"/><ellipse cx="510" cy="194" rx="18" ry="10"/></g>
+        <g data-c="0"><path d="M610 214 V184 M610 194 L596 172 M610 190 L624 170" fill="none" stroke-width="9"/></g>
+        <g data-c="2"><path d="M246 214 C244 196 236 186 240 172 C248 182 254 184 258 172 C264 190 256 200 258 214Z"/></g>
+      </g>
+      <g id="fish" fill="#f5b041"><path d="M470 92 q14-10 28 0 q-14 10 -28 0z M470 92 l-8-6 v12z"/><path d="M150 70 q10-7 20 0 q-10 7 -20 0z M150 70 l-6-4 v8z" fill="#5dade2"/></g>
+    </svg>
+  </div>
+  <div class="read" aria-live="polite" id="read">
+    <span class="date" id="date">–</span>
+    <span class="dhw"><b id="dhw">–</b> °C-weeks</span>
+    <span class="level" id="level">–</span>
+  </div>
+  <p class="risk" id="risk"></p>
+  <div class="gauge" aria-hidden="true"><i id="needle"></i></div>
+  <div class="gl" aria-hidden="true"><span>0</span><span>4</span><span>8</span><span>12</span><span>16</span><span>20+</span></div>
+  <input type="range" id="slider" min="0" max="1" value="0" aria-label="Date">
+  <div class="ctrl">
+    <button class="play" id="play" type="button" aria-pressed="false">▶ Play</button>
+    <button type="button" data-jump="1998-10-15">1998</button>
+    <button type="button" data-jump="peak">Record peak</button>
+    <button type="button" data-jump="last">Latest</button>
+  </div>
+</section>
+
+<section class="card">
+  <h2>__MAP_TITLE__</h2>
+  <p class="hint">__REEF_KM2__ km² of mapped reef around Utila, Roatán and Guanaja. The coral/algae areas take the colour of the day you are on; zoom to an island to see them closer.</p>
+  __MAP_FIG__
+  <div class="bars">__MAP_ROWS__</div>
+  <p class="note">__MAP_NOTE__</p>
+</section>
+
+<section class="card">
+  <h2>Every day since 1985</h2>
+  <p class="hint">Tap or drag on the chart to move through time. Coloured bands are NOAA alert levels.</p>
+  <canvas id="tl" height="200" tabindex="0" aria-label="Timeline of heat stress since 1985. Use left and right arrows to move."></canvas>
+</section>
+
+<section class="card">
+  <h2>Every year on one chart</h2>
+  <p class="hint">Each grey line is one year, January to December. The year you are on is drawn in dark blue.</p>
+  <canvas id="yr" height="220" aria-hidden="true"></canvas>
+  <div class="legend" id="legend"></div>
+</section>
+
+<section class="card hope">
+  <h2>Where the hope is</h2>
+  <p>__HOPE__</p>
+</section>
+
+<section class="card">
+  <details>
+    <summary>What the numbers mean</summary>
+    <p><b>Degree Heating Weeks (°C-weeks)</b> add up how much hotter than the usual warmest month (__MMM__ °C here) the sea has been over the last 12 weeks. Two weeks at 1 °C above that, or one week at 2 °C above it, is 2 °C-weeks. NOAA starts warning of reef-wide bleaching at 4 and of coral deaths at 8.</p>
+    <p class="note">This is a satellite station that covers a whole region (centre __CENTRE__). __PLACE_NOTE__. It shows the heat the reefs felt, not bleaching counted by divers. Data run from __FIRST__ to __LAST__.</p>
+  </details>
+</section>
+
+<section class="card">
+  <details>
+    <summary>Sources</summary>
+    <ol>__SOURCES__</ol>
+  </details>
+</section>
+
+<footer>Version __VERSION__ · built __BUILT__ · no tracking, no external requests</footer>
+</main>
+<script type="application/json" id="data">__DATA__</script>
+<script>__SCRIPT__</script>
+</body>
+</html>
